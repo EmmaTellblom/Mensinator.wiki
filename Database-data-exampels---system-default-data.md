@@ -1,46 +1,115 @@
-Here we do in deeper about the data in the database and how it can look like.
+# Database Schema Documentation
 
-### These tables only contain user generated data:
-* periods
-* ovulations
+## Table: `periods`
 
-### These tables only contain system default data:
-* app_settings
-* app_settings_group
+| Column     | Type    | Constraints        | Description                            |
+|------------|---------|--------------------|----------------------------------------|
+| `id`        | `INTEGER` | PRIMARY KEY, AUTOINCREMENT | Unique identifier for each period entry |
+| `date`      | `TEXT`  |                    | Date of the period                     |
+| `period_id` | `INTEGER` |                    | Identifier to group dates together     |
 
-### This table contains a mix of user generated data and system default data:
-* symptoms
-* symptoms_date
+### Example Data
 
-# Example data
-
-## periods
-contains which dates a user has entered that they have had a period. The dates are group into different periods by using period_id. Consecutive days have the same period_id. Period_id is generated from (function name) in PeriodDatabaseHelper.
 | id | date       | period_id |
 |----|------------|-----------|
-| 1  | 2024-07-01 | 1         |
-| 2  | 2024-07-02 | 1         |
-| 3  | 2024-07-03 | 1         |
-| 4  | 2024-07-04 | 1         |
-| 5  | 2024-07-05 | 1         |
-| 6  | 2024-08-03 | 2         |
-| 7  | 2024-08-04 | 2         |
-| 8  | 2024-08-05 | 2         |
-| 9  | 2024-08-06 | 2         |
-| 10 | 2024-08-07 | 2         |
+| 1  | 2024-07-01 | 101       |
+| 2  | 2024-07-02 | 101       |
+| 3  | 2024-08-01 | 102       |
+| 4  | 2024-08-02 | 102       |
+| 5  | 2024-08-15 | 103       |
 
-## ovulations
-Contains which dates a user has entered that they have had ovulation.
+---
+
+## Table: `symptoms`
+
+| Column        | Type    | Constraints     | Description                        |
+|---------------|---------|-----------------|------------------------------------|
+| `id`           | `INTEGER` | PRIMARY KEY, AUTOINCREMENT | Unique identifier for each symptom |
+| `symptom_name` | `TEXT`   | NOT NULL        | Name of the symptom                 |
+| `active`       | `INTEGER` | NOT NULL        | Status of the symptom (1 for active)|
+| `color`        | `TEXT`   | DEFAULT 'Black' | Color associated with the symptom   |
+
+### Example Data
+
+| id | symptom_name  | active | color  |
+|----|---------------|--------|--------|
+| 1  | Heavy_Flow    | 1      | Black  |
+| 2  | Medium_Flow   | 1      | Black  |
+| 3  | Light_Flow    | 1      | Black  |
+
+---
+
+## Table: `symptom_date`
+
+| Column        | Type    | Constraints                 | Description                              |
+|---------------|---------|-----------------------------|------------------------------------------|
+| `id`          | `INTEGER` | PRIMARY KEY, AUTOINCREMENT  | Unique identifier for each symptom date entry |
+| `symptom_date` | `TEXT`   | NOT NULL                    | Date associated with the symptom         |
+| `symptom_id`  | `INTEGER` | FOREIGN KEY (symptom_id) REFERENCES symptoms(id) | References the `symptoms` table |
+
+### Example Data
+
+| id | symptom_date | symptom_id |
+|----|-------------|------------|
+| 1  | 2024-07-01  | 1          |
+| 2  | 2024-07-02  | 2          |
+| 3  | 2024-08-01  | 3          |
+
+---
+
+## Table: `app_settings_group`
+
+| Column         | Type    | Constraints     | Description                           |
+|----------------|---------|-----------------|---------------------------------------|
+| `id`           | `INTEGER` | PRIMARY KEY, AUTOINCREMENT | Unique identifier for each settings group |
+| `group_label`  | `TEXT`   | NOT NULL        | Label for the settings group          |
+
+### Example Data
+
+| id | group_label |
+|----|-------------|
+| 1  | Colors      |
+| 2  | Reminders   |
+| 3  | Other       |
+
+---
+
+## Table: `app_settings`
+
+| Column           | Type    | Constraints                  | Description                                   |
+|------------------|---------|------------------------------|-----------------------------------------------|
+| `id`             | `INTEGER` | PRIMARY KEY, AUTOINCREMENT  | Unique identifier for each setting           |
+| `setting_key`    | `TEXT`   | NOT NULL                     | Key for the setting                         |
+| `setting_label`  | `TEXT`   | NOT NULL                     | Label for the setting                       |
+| `setting_value`  | `TEXT`   | NOT NULL                     | Value of the setting                        |
+| `group_label_id` | `INTEGER` | FOREIGN KEY (group_label_id) REFERENCES app_settings_group(id) | References the `app_settings_group` table |
+| `setting_type`   | `TEXT`   |                              | Type of setting (e.g., LI, NO, SW)          |
+
+### Example Data
+
+| id | setting_key            | setting_label                  | setting_value | group_label_id | setting_type |
+|----|------------------------|--------------------------------|---------------|----------------|--------------|
+| 1  | period_color           | Period Color                    | Red           | 1              | LI           |
+| 2  | selection_color        | Selection Color                 | Grey          | 1              | LI           |
+| 3  | period_selection_color | Period Selection Color         | DarkGray      | 1              | LI           |
+| 4  | expected_period_color  | Expected Period Color           | Yellow        | 1              | LI           |
+| 5  | reminder_days          | Days Before Reminder            | 0             | 2              | NO           |
+| 6  | luteal_period_calculation | Luteal Phase Calculation    | 0             | 3              | SW           |
+
+---
+
+## Table: `ovulations`
+
+| Column | Type    | Constraints        | Description                    |
+|--------|---------|--------------------|--------------------------------|
+| `id`   | `INTEGER` | PRIMARY KEY, AUTOINCREMENT | Unique identifier for each ovulation entry |
+| `date` | `TEXT`  |                    | Date of ovulation              |
+
+### Example Data
+
 | id | date       |
 |----|------------|
 | 1  | 2024-07-15 |
-| 1  | 2024-08-17 |
+| 2  | 2024-08-15 |
 
-## symptoms
-This table contain three system default symptoms but also user entered symptoms. The user has the ability in the app to create their own symptoms and activate/deactivate these symptoms. In this example only system default symptoms are shown. Symptoms can never be deleted, only deactivated due to data integrity.
-
-| id | symptom_name | active |
-|----|--------------|--------|
-| 1  | Heavy flow   | 1      |
-| 2  | Medium flow  | 1      |
-| 2  | Light flow   | 1      |
+---
