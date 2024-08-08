@@ -95,7 +95,10 @@
 | 4  | expected_period_color  | Expected Period Color           | Yellow        | 1              | LI           |
 | 5  | reminder_days          | Days Before Reminder            | 0             | 2              | NO           |
 | 6  | luteal_period_calculation | Luteal Phase Calculation    | 0             | 3              | SW           |
-
+| 7  | period_history         | Period history                 | 5             | 3              | NO           |
+| 8  | ovulation_history      | Ovulation history              | 5             | 3              | NO           |
+| 9  | lang                   | Language                       | en            | 3              | LI           |
+| 10  | cycle_numbers_show    | Show cycle numbers             | 1             | 3              | SW           |
 ---
 
 ## Table: `ovulations`
