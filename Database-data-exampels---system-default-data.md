@@ -15,6 +15,7 @@ Here we do in deeper about the data in the database and how it can look like.
 # Example data
 
 ## periods
+contains which dates a user has entered that they have had a period. The dates are group into different periods by using period_id. Consecutive days have the same period_id. Period_id is generated from (function name) in PeriodDatabaseHelper.
 | id | date       | period_id |
 |----|------------|-----------|
 | 1  | 2024-07-01 | 1         |
@@ -27,3 +28,10 @@ Here we do in deeper about the data in the database and how it can look like.
 | 8  | 2024-08-05 | 2         |
 | 9  | 2024-08-06 | 2         |
 | 10 | 2024-08-07 | 2         |
+
+## ovulations
+Contains which dates a user has entered that they have had ovulation.
+| id | date       |
+|----|------------|
+| 1  | 2024-07-15 |
+| 1  | 2024-08-17 |
