@@ -35,3 +35,12 @@ Contains which dates a user has entered that they have had ovulation.
 |----|------------|
 | 1  | 2024-07-15 |
 | 1  | 2024-08-17 |
+
+## symptoms
+This table contain three system default symptoms but also user entered symptoms. The user has the ability in the app to create their own symptoms and activate/deactivate these symptoms. In this example only system default symptoms are shown. Symptoms can never be deleted, only deactivated due to data integrity.
+
+| id | symptom_name | active |
+|----|--------------|--------|
+| 1  | Heavy flow   | 1      |
+| 2  | Medium flow  | 1      |
+| 2  | Light flow   | 1      |
