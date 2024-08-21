@@ -8,6 +8,9 @@ Mensinator is a brand new period tracking app with your data privacy as number 1
 
 | App version | Database version|Status | GooglePlay |
 |------------|---------|---------|---------|
+| `1.8.4`    |`8`      |Released ||
 | `1.8.3`    |         |Released ||
+| `1.8.2`    |         |Released ||
+| `1.8.1`    |         |Released ||
 | `1.8.0`        | `7` |Released | Yes|
 | `1.71`      | `6`  | Released||
