@@ -19,43 +19,42 @@ The exported file follows this structure:
 {
   "periods": [
     {
-      "id": <integer>, 
-      "date": <string>, 
-      "period_id": <integer> // Groups dates into one cycle
+      "id": <integer>,
+      "date": <string>,
+      "period_id": <integer>
     }
-    // ... more period objects
+    // More period objects
   ],
   "symptoms": [
     {
-      "id": <integer>, 
-      "symptom_name": <string>, 
+      "id": <integer>,
+      "symptom_name": <string>,
       "active": <integer>
     }
-    // ... more symptom objects
+    // More symptom objects
   ],
   "symptom_date": [
     {
-      "id": <integer>, 
-      "symptom_date": <string>, 
+      "id": <integer>,
+      "symptom_date": <string>,
       "symptom_id": <integer>
     }
-    // ... more symptom_date objects
+    // More symptom_date objects
   ],
   "ovulations": [
     {
-      "id": <integer>, 
+      "id": <integer>,
       "date": <string>
     }
-    // ... more ovulation objects
+    // More ovulation objects
   ],
   "app_settings": [
     {
-      DON'T TOUCH THIS STUFF! 
     }
-    // ... more app_settings objects
+    // Never touch these values! Hence, no explanation needed. Changing these might cause the app to not function properly!
   ]
-} 
-```json 
+}
+```
 
 ## Explanation of Fields
 
@@ -79,4 +78,4 @@ The exported file follows this structure:
 - **`date`**: The date of ovulation in the format `YYYY-MM-DD`.  
 
 ### `app_settings`
-- **`Will not explain these!`**: 
+- **`Will not explain these!`**
